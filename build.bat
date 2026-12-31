@@ -16,6 +16,10 @@ set "BUILD_TEMP=%BUILD_ROOT%\run_%RANDOM%%RANDOM%"
 set "ICON_PATH=%~dp0ico\JR-SpineResize.ico"
 set "APP_NAME=JR-SpineResize"
 
+rem 優先用專案的 .venv（Pillow 13 需要 Python 3.11 以上），沒有才用系統的 py -3
+set PY=py -3
+if exist "%~dp0.venv\Scripts\python.exe" set PY="%~dp0.venv\Scripts\python.exe"
+
 if exist "%RELEASE_DIR%\%APP_NAME%.exe" (
     echo 清理舊的輸出...
     del /f /q "%RELEASE_DIR%\%APP_NAME%.exe" >nul 2>&1
@@ -28,7 +32,7 @@ if exist "%RELEASE_DIR%\%APP_NAME%.exe" (
 echo 開始打包...
 echo.
 
-py -3 -m PyInstaller ^
+%PY% -m PyInstaller ^
   --onefile ^
   --windowed ^
   --clean ^

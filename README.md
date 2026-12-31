@@ -80,11 +80,12 @@ Lanczos / Bicubic 的取樣半徑會跨過圖塊之間的間距，把隔壁圖�
 
 ```bash
 cd JR-SpineResize
-pip install -r requirements.txt
-python main.py
+py -3 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python main.py
 ```
 
-需求：Python 3.10+、PyQt6、Pillow、numpy、imagequant、pyoxipng、mozjpeg-lossless-optimization
+需求：Python 3.11+（Pillow 13 起不再支援 3.10）、PyQt6、Pillow、numpy、imagequant、pyoxipng、mozjpeg-lossless-optimization
 （後三者是壓縮引擎；缺少時會自動退回 Pillow 內建路徑，功能不減但壓縮率較差）。
 Windows 可直接點 `啟動Spine縮放工具.bat`。
 
